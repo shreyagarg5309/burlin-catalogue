@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BURLIN | German Precision. Indian Strength — Architectural Door Hardware</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0D10',
+            slateDark: '#13171D',
+            slateCard: '#181D24',
+            gold: '#D4AF37',
+            goldSoft: '#E5C76B',
+            crimson: '#D92B2B',
+            crimsonHover: '#B91C1C',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0B0D10;
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+    }
+    .gold-border {
+      border-color: rgba(212, 175, 55, 0.25);
+    }
+    .gold-glow:hover {
+      border-color: rgba(212, 175, 55, 0.7);
+      box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.2);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0D10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A313C;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- Hidden file input for local preview loading -->
+  <input type="file" id="localPhotoInput" multiple accept="image/*" class="hidden" />
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b gold-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <img
+          src="image_479b85.png"
+          alt="Burlin Logo"
+          data-filename="image_479b85.png"
+          class="brand-logo h-12 w-12 object-contain rounded-lg border border-gold/30 bg-slateDark p-1"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="hidden h-12 w-12 rounded-lg border border-gold/40 bg-slateDark items-center justify-center">
+          <span class="font-display text-gold font-bold text-xl">B</span>
+        </div>
+        <div>
+          <span class="font-display text-xl sm:text-2xl font-bold tracking-widest text-crimson">BURLIN</span>
+          <p class="text-[10px] sm:text-xs tracking-[0.2em] uppercase text-goldSoft/90">German Precision. Indian Strength</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <a href="#catalogue" class="hover:text-gold transition">Catalogue</a>
+        <a href="#reviews" class="hover:text-gold transition">Google Reviews</a>
+        <a href="#showroom" class="hover:text-gold transition">Showroom</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Admin Controls (visible only when logged in) -->
+        <button
+          id="navAddProductBtn"
+          onclick="openAdminUploadModal()"
+          class="hidden items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-gold text-obsidian font-semibold text-xs sm:text-sm hover:bg-goldSoft transition"
+        >
+          + Add Product
+        </button>
+        <button
+          id="navLogoutBtn"
+          onclick="adminLogout()"
+          class="hidden px-3 py-2.5 rounded-lg bg-slateCard border gold-border text-xs text-gray-300 hover:text-white transition"
+        >
+          Logout
+        </button>
+
+        <button
+          onclick="openInquiryDrawer()"
+          class="relative flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slateCard border gold-border hover:border-gold text-sm font-medium transition"
+        >
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          <span class="hidden sm:inline">Inquiry List</span>
+          <span id="navInquiryCount" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold rounded-full bg-crimson text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden border-b gold-border">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.12),transparent_50%),radial-gradient(circle_at_bottom_left,rgba(217,43,43,0.10),transparent_45%)]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slateCard border gold-border text-xs uppercase tracking-[0.2em] text-goldSoft">
+            <span class="w-2 h-2 rounded-full bg-crimson"></span>
+            Architectural Door Hardware Collection
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+            German Precision.<br />
+            <span class="text-gold">Indian Strength.</span>
+          </h1>
+          <p class="text-gray-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Explore the complete <strong class="text-white">Burlin</strong> architectural hardware collection by <strong class="text-white">Garg Associates</strong> — featuring mortise handles, pull handles, rose levers, cylinders, hinges, door kits, and hydraulic closers.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a id="heroBrowseBtn" href="#catalogue" class="px-6 py-3.5 rounded-lg bg-crimson hover:bg-crimsonHover text-white font-semibold text-sm tracking-wide transition shadow-lg shadow-crimson/20">
+              Browse 42 Models
+            </a>
+            <a href="https://wa.me/918368267275?text=Hello%20Garg%20Associates%2C%20I%20would%20like%20to%20inquire%20about%20Burlin%20architectural%20hardware." target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-lg bg-slateCard border gold-border hover:border-gold text-goldSoft font-semibold text-sm tracking-wide transition flex items-center gap-2">
+              Inquire on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-slateDark border gold-border p-8 text-center relative overflow-hidden">
+            <img
+              src="image_479b85.png"
+              alt="Burlin Architectural Hardware"
+              data-filename="image_479b85.png"
+              class="brand-logo w-56 h-56 mx-auto object-contain rounded-xl mb-5"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden w-56 h-56 mx-auto rounded-xl bg-obsidian border gold-border items-center justify-center flex-col mb-5">
+              <span class="font-display text-5xl font-bold text-gold">B</span>
+              <span class="font-display text-2xl font-bold tracking-widest text-crimson mt-2">BURLIN</span>
+            </div>
+            <p class="text-xs uppercase tracking-[0.25em] text-goldSoft">Garg Associates • Greater Noida</p>
+            <p class="text-sm text-gray-400 mt-2">Trade & Bulk Project Inquiries Welcome</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalogue Section -->
+  <section id="catalogue" class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="text-xs uppercase tracking-[0.25em] text-gold mb-2">Product Collection</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Hardware Catalogue</h2>
+          <p class="text-gray-400 text-sm mt-2">Select any model to view specifications or add multiple items to your WhatsApp inquiry list.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative w-full sm:w-64">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search code, name, finish..."
+              class="w-full bg-slateCard border gold-border rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold"
+            />
+            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <button
+            onclick="document.getElementById('localPhotoInput').click()"
+            class="px-4 py-2.5 rounded-lg bg-slateCard border gold-border hover:border-gold text-xs font-medium text-goldSoft transition"
+            title="If viewing locally or in preview, select your image files to load them immediately"
+          >
+            Load Local Photos
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="filterContainer" class="flex flex-wrap gap-2.5 mb-10"></div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16 bg-slateDark rounded-2xl border gold-border">
+        <p class="text-gray-300 font-medium">No products matched your filter.</p>
+        <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-lg bg-crimson text-white text-sm font-medium">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Reviews Section -->
+  <section id="reviews" class="py-16 lg:py-20 bg-slateDark/60 border-y gold-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="text-xs uppercase tracking-[0.25em] text-gold mb-2">Verified Feedback</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Google Reviews</h2>
+          <p class="text-gray-400 text-sm mt-2">See what architects, builders, and homeowners say about Garg Associates & Burlin.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Garg+Associates+H-35+SITE-IV+Block+P+Industrial+Area+UPSIDC+Greater+Noida+Uttar+Pradesh+201315"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-lg bg-slateCard border gold-border hover:border-gold text-sm font-medium text-white transition"
+          >
+            Read All Reviews
+          </a>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Garg+Associates+H-35+SITE-IV+Block+P+Industrial+Area+UPSIDC+Greater+Noida+Uttar+Pradesh+201315"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-lg bg-crimson hover:bg-crimsonHover text-sm font-medium text-white transition"
+          >
+            Write a Review
+          </a>
+        </div>
+      </div>
+
+      <div id="google-reviews-live-widget" class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slateCard border gold-border">
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-gold text-sm tracking-widest">★★★★★</div>
+            <span class="text-xs text-gray-500">Google Verified</span>
+          </div>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            "Heavy-duty mortise handles with a solid grip and smooth spring action. The brushed gold finish looks premium across all our residential doors."
+          </p>
+          <p class="text-xs font-semibold text-goldSoft mt-4 uppercase tracking-wider">Architectural Partner • Noida</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slateCard border gold-border">
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-gold text-sm tracking-widest">★★★★★</div>
+            <span class="text-xs text-gray-500">Google Verified</span>
+          </div>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            "Consistent finish quality across bulk orders. Garg Associates delivered our complete project hardware on schedule with zero defects."
+          </p>
+          <p class="text-xs font-semibold text-goldSoft mt-4 uppercase tracking-wider">Interior Contractor • Greater Noida</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slateCard border gold-border">
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-gold text-sm tracking-widest">★★★★★</div>
+            <span class="text-xs text-gray-500">Google Verified</span>
+          </div>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            "Excellent range of dual-tone and matte black door hardware. Very responsive team on WhatsApp for quick samples and trade quotes."
+          </p>
+          <p class="text-xs font-semibold text-goldSoft mt-4 uppercase tracking-wider">Builder & Developer • NCR</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showroom & Contact Section -->
+  <section id="showroom" class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 p-8 rounded-2xl bg-slateDark border gold-border flex flex-col justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-gold mb-2">Visit Us</p>
+            <h2 class="font-display text-3xl font-bold text-white mb-6">Garg Associates</h2>
+
+            <div class="space-y-5 text-sm text-gray-300">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-gray-500 mb-1">Showroom & Industrial Address</p>
+                <p class="leading-relaxed">
+                  H-35, SITE-IV, Block P, Industrial Area, UPSIDC,<br />
+                  Noida, Greater Noida, Uttar Pradesh 201315
+                </p>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-gray-500 mb-1">Phone & WhatsApp</p>
+                <a href="tel:+918368267275" class="text-lg font-semibold text-goldSoft hover:text-gold transition">
+                  +91 83682 67275
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 mt-8 pt-6 border-t gold-border">
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=Garg+Associates+H-35+SITE-IV+Block+P+Industrial+Area+UPSIDC+Greater+Noida+Uttar+Pradesh+201315"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 text-center px-5 py-3 rounded-lg bg-crimson hover:bg-crimsonHover text-white font-semibold text-sm transition"
+            >
+              Get Directions
+            </a>
+            <a
+              href="https://wa.me/918368267275?text=Hello%20Garg%20Associates%2C%20I%20would%20like%20to%20visit%20the%20showroom%20or%20inquire%20about%20Burlin%20hardware."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 text-center px-5 py-3 rounded-lg bg-slateCard border gold-border hover:border-gold text-goldSoft font-semibold text-sm transition"
+            >
+              WhatsApp Us
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-2xl overflow-hidden border gold-border min-h-[340px] bg-slateCard">
+          <iframe
+            title="Garg Associates Greater Noida Location"
+            src="https://maps.google.com/maps?q=H-35,%20SITE-IV,%20Block%20P,%20Industrial%20Area,%20UPSIDC,%20Greater%20Noida,%20Uttar%20Pradesh%20201315&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full min-h-[340px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t gold-border bg-obsidian py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img
+          src="image_479b85.png"
+          alt="Burlin"
+          data-filename="image_479b85.png"
+          class="brand-logo h-9 w-9 object-contain rounded border border-gold/30 bg-slateDark p-0.5"
+          onerror="this.style.display='none';"
+        />
+        <div>
+          <span class="font-display text-lg font-bold tracking-widest text-crimson">BURLIN</span>
+          <span class="text-xs text-gray-500 ml-2">by Garg Associates</span>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-5">
+        <p class="text-xs text-gray-500 text-center sm:text-right">
+          German Precision. Indian Strength • H-35, SITE-IV, UPSIDC, Greater Noida, UP 201315
+        </p>
+        <button
+          id="footerAdminBtn"
+          onclick="openAdminLoginModal()"
+          class="text-xs text-gray-500 hover:text-gold transition underline underline-offset-4"
+        >
+          Admin Login
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Lightbox Modal -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-slateDark border gold-border rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b gold-border">
+        <div>
+          <span id="modalCode" class="text-xs font-bold tracking-widest text-gold uppercase"></span>
+          <h3 id="modalName" class="font-display text-xl font-bold text-white"></h3>
+        </div>
+        <button onclick="closeProductModal()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 p-6">
+        <div class="bg-black rounded-xl border gold-border flex items-center justify-center overflow-hidden min-h-[280px] p-2">
+          <img id="modalImage" src="" alt="" class="max-h-80 w-full rounded" />
+          <div id="modalFallback" class="hidden text-center p-4">
+            <p id="modalFallbackCode" class="font-display text-3xl font-bold text-gold"></p>
+            <p class="text-xs text-gray-500 mt-1">Image file not loaded</p>
+          </div>
+        </div>
+        <div class="flex flex-col justify-between space-y-5">
+          <div>
+            <span id="modalCategory" class="inline-block px-3 py-1 rounded-full text-xs bg-slateCard border gold-border text-goldSoft mb-4"></span>
+            <p id="modalDesc" class="text-sm text-gray-300 leading-relaxed mb-5"></p>
+            <div class="space-y-2 text-xs text-gray-400 border-t gold-border pt-4">
+              <div class="flex justify-between"><span>Type</span><span id="modalType" class="text-gray-200"></span></div>
+              <div class="flex justify-between"><span>Finish</span><span id="modalFinish" class="text-gray-200"></span></div>
+              <div class="flex justify-between"><span>Application</span><span class="text-gray-200">Main & Internal Wooden Doors</span></div>
+              <div class="flex justify-between"><span>Pricing</span><span class="text-goldSoft">On Request / Bulk Quote</span></div>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button id="modalAddBtn" class="flex-1 px-4 py-3 rounded-lg bg-slateCard border gold-border hover:border-gold text-white text-sm font-semibold transition">
+              + Add to Inquiry List
+            </button>
+            <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-3 rounded-lg bg-crimson hover:bg-crimsonHover text-white text-sm font-semibold transition">
+              Inquire on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-slateDark border gold-border rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b gold-border mb-5">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-gold">Burlin Admin</p>
+          <h3 class="font-display text-xl font-bold text-white">Admin Sign In</h3>
+        </div>
+        <button onclick="closeAdminLoginModal()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1.5">Admin Email</label>
+          <input id="adminEmail" type="email" required placeholder="admin@burlin.in" class="w-full bg-slateCard border gold-border rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1.5">Password</label>
+          <input id="adminPassword" type="password" required placeholder="••••••••" class="w-full bg-slateCard border gold-border rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+        </div>
+        <p id="adminLoginError" class="hidden text-xs text-crimson"></p>
+        <button id="adminLoginSubmit" type="submit" class="w-full py-3 rounded-lg bg-crimson hover:bg-crimsonHover text-white font-semibold text-sm transition">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Add Product Modal -->
+  <div id="adminUploadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-slateDark border gold-border rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b gold-border mb-5">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-gold">Catalogue Manager</p>
+          <h3 class="font-display text-xl font-bold text-white">Add New Product</h3>
+        </div>
+        <button onclick="closeAdminUploadModal()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <form id="adminUploadForm" onsubmit="handleAddProduct(event)" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Model Code *</label>
+            <input id="newProdCode" type="text" required placeholder="e.g. BL-222" class="w-full bg-slateCard border gold-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Category *</label>
+            <select id="newProdCategory" required class="w-full bg-slateCard border gold-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-gold">
+              <option value="Brushed Gold">Brushed Gold</option>
+              <option value="Satin Nickel">Satin Nickel</option>
+              <option value="Black & Gunmetal">Black & Gunmetal</option>
+              <option value="Dual-Tone">Dual-Tone</option>
+              <option value="Rose Handles">Rose Handles</option>
+              <option value="Pull Handles">Pull Handles</option>
+              <option value="Locks & Cylinders">Locks & Cylinders</option>
+              <option value="Hinges & Closers">Hinges & Closers</option>
+              <option value="Door Kits & Bolts">Door Kits & Bolts</option>
+              <option value="Door Accessories">Door Accessories</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Product Name *</label>
+          <input id="newProdName" type="text" required placeholder="e.g. Imperial Matte Lever" class="w-full bg-slateCard border gold-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-gold" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Finish *</label>
+            <input id="newProdFinish" type="text" required placeholder="e.g. Brushed Satin Gold" class="w-full bg-slateCard border gold-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Hardware Type</label>
+            <input id="newProdType" type="text" placeholder="e.g. Mortise Handle" class="w-full bg-slateCard border gold-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Short Description</label>
+          <textarea id="newProdDesc" rows="2" placeholder="Optional details about grip, material, or door compatibility..." class="w-full bg-slateCard border gold-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-gold"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Product Photo *</label>
+          <input id="newProdPhoto" type="file" accept="image/*" required class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gold file:text-obsidian hover:file:bg-goldSoft cursor-pointer" />
+        </div>
+        <p id="adminUploadStatus" class="hidden text-xs"></p>
+        <button id="adminUploadSubmit" type="submit" class="w-full py-3 rounded-lg bg-crimson hover:bg-crimsonHover text-white font-semibold text-sm transition">
+          Upload & Publish Product
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Inquiry List Drawer -->
+  <div id="inquiryDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm">
+    <div class="bg-slateDark border-l gold-border w-full max-w-md h-full flex flex-col">
+      <div class="px-6 py-5 border-b gold-border flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-xl font-bold text-white">WhatsApp Inquiry List</h3>
+          <p class="text-xs text-gray-400">Send selected models directly to Garg Associates</p>
+        </div>
+        <button onclick="closeInquiryDrawer()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <div id="inquiryItems" class="flex-1 overflow-y-auto p-6 space-y-3"></div>
+
+      <div class="p-6 border-t gold-border bg-obsidian/70 space-y-3">
+        <input id="buyerName" type="text" placeholder="Your Name (Optional)" class="w-full bg-slateCard border gold-border rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold" />
+        <input id="buyerCity" type="text" placeholder="City / Project Location (Optional)" class="w-full bg-slateCard border gold-border rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold" />
+        <button onclick="sendInquiryWhatsApp()" class="w-full py-3.5 rounded-lg bg-crimson hover:bg-crimsonHover text-white font-semibold text-sm transition">
+          Send Inquiry on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/918368267275?text=Hello%20Garg%20Associates%2C%20I%20would%20like%20to%20inquire%20about%20Burlin%20architectural%20hardware."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    class="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-green-600 hover:bg-green-500 text-white font-semibold text-sm shadow-xl transition"
+  >
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.62a11.94 11.94 0 005.86 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42zM12.07 21.86h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.68.96.98-3.59-.24-.37a9.89 9.89 0 01-1.52-5.29c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.44 9.88-9.94 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
+
+  <script>
+    // =========================================================================
+    // SUPABASE CONFIGURATION — PASTE YOUR PUBLISHABLE KEY BELOW
+    // =========================================================================
+    const SUPABASE_URL = 'https://ccwqyuobjmtjpokhrpzo.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_qmSVpa_uhouTUWCTcBE4RQ_bX636U1I';
+    // =========================================================================
+
+    const WHATSAPP_NUMBER = '918368267275';
+
+    const supabaseClient =
+      window.supabase && SUPABASE_KEY && !SUPABASE_KEY.includes('PASTE_YOUR')
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+        : null;
+
+    const STATIC_PRODUCTS = [
+      // Mortise Door Handles (folder: handles)
+      { code: 'BL-101', name: 'Contoured Twist', category: 'Satin Nickel', finish: 'Satin Champagne Nickel', folder: 'handles', file: '1000194776.png', type: 'Mortise Lever Handle on Plate', desc: 'Ergonomic twisted lever on a clean rectangular mortise plate.' },
+      { code: 'BL-102', name: 'Aurelia Straight', category: 'Brushed Gold', finish: 'Brushed Satin Gold', folder: 'handles', file: '1000194775.png', type: 'Mortise Lever Handle on Plate', desc: 'Minimalist straight flat lever with a softly rounded tip.' },
+      { code: 'BL-103', name: 'Sovereign Paddle', category: 'Brushed Gold', finish: 'Brushed Antique Gold', folder: 'handles', file: '1000194774.png', type: 'Mortise Lever Handle on Plate', desc: 'Wide paddle-profile handle crafted for bold main doors.' },
+      { code: 'BL-104', name: 'Linear Crisp', category: 'Satin Nickel', finish: 'Brushed Satin Nickel', folder: 'handles', file: '1000194773.png', type: 'Mortise Lever Handle on Plate', desc: 'Clean geometric straight bar lever with timeless architectural lines.' },
+      { code: 'BL-105', name: 'Halo Spoon', category: 'Satin Nickel', finish: 'Satin Nickel & Chrome Rim', folder: 'handles', file: '1000194772.png', type: 'Mortise Lever Handle on Plate', desc: 'Sculpted lever accented with a mirror-polished chrome perimeter.' },
+      { code: 'BL-106', name: 'Onyx Gold Fusion', category: 'Dual-Tone', finish: 'Brushed Gold & Gloss Black', folder: 'handles', file: '1000194771.png', type: 'Mortise Lever Handle on Plate', desc: 'Dual-tone statement handle pairing warm brushed gold with deep obsidian accents.' },
+      { code: 'BL-107', name: 'Stealth Facet', category: 'Black & Gunmetal', finish: 'Matte Black', folder: 'handles', file: '1000194770.png', type: 'Mortise Lever Handle on Plate', desc: 'Full matte black mortise handle with angular faceted grip.' },
+      { code: 'BL-108', name: 'Teardrop Arch', category: 'Satin Nickel', finish: 'Satin Nickel & Dark Inlay', folder: 'handles', file: '1000194769.png', type: 'Mortise Lever Handle on Plate', desc: 'Arched backplate with a glossy dark teardrop accent on the lever.' },
+      { code: 'BL-109', name: 'Imperial Trim', category: 'Brushed Gold', finish: 'Brushed & Polished Gold', folder: 'handles', file: '1000194768.png', type: 'Mortise Lever Handle on Plate', desc: 'Refined brushed gold plate paired with a gleaming polished gold border.' },
+      { code: 'BL-111', name: 'Crown Chrome-Gold', category: 'Dual-Tone', finish: 'Brushed Gold & Chrome', folder: 'handles', file: '1000194766.png', type: 'Mortise Lever Handle on Plate', desc: 'Brushed gold body contrasted with a polished chrome neck and outline.' },
+      { code: 'BL-112', name: 'Slimline Gold', category: 'Brushed Gold', finish: 'Brushed Satin Gold', folder: 'handles', file: '1000194765.png', type: 'Mortise Lever Handle on Plate', desc: 'Ultra-slim narrow bar lever for sleek minimalist doors.' },
+      { code: 'BL-113', name: 'Crest Sculpt', category: 'Satin Nickel', finish: 'Satin Nickel', folder: 'handles', file: '1000194764.png', type: 'Mortise Lever Handle on Plate', desc: 'Curved arched backplate with a tapered, sculpted handle grip.' },
+      { code: 'BL-114', name: 'Lustre Frame', category: 'Brushed Gold', finish: 'Brushed & Bright Gold', folder: 'handles', file: '1000194763.png', type: 'Mortise Lever Handle on Plate', desc: 'Brushed gold finish highlighted by a bright polished gold lever rim.' },
+      { code: 'BL-115', name: 'Regent Bi-Tone', category: 'Dual-Tone', finish: 'Satin Nickel & Polished Gold', folder: 'handles', file: '1000194762.png', type: 'Mortise Lever Handle on Plate', desc: 'Satin silver center plate framed with polished gold side strips.' },
+      { code: 'BL-116', name: 'Copper Edge', category: 'Dual-Tone', finish: 'Matte Espresso & Rose Gold', folder: 'handles', file: '1000194760.png', type: 'Mortise Lever Handle on Plate', desc: 'Dark matte finish outlined with a warm rose-gold copper trim.' },
+      { code: 'BL-117', name: 'Grandeur Arch', category: 'Dual-Tone', finish: 'Champagne Nickel & Gold', folder: 'handles', file: '1000194759.png', type: 'Mortise Lever Handle on Plate', desc: 'Arched satin plate bordered in polished gold with matching lever trim.' },
+      { code: 'BL-118', name: 'Graphite Facet', category: 'Black & Gunmetal', finish: 'Glossy Dark Gunmetal', folder: 'handles', file: '1000194758.png', type: 'Mortise Lever Handle on Plate', desc: 'Polished dark gunmetal finish with a sharp, faceted tapered lever.' },
+      { code: 'BL-119', name: 'Obsidian Frame', category: 'Dual-Tone', finish: 'Matte Black & Gold Rim', folder: 'handles', file: '1000194757.png', type: 'Mortise Lever Handle on Plate', desc: 'Matte black plate and lever framed by a striking bright gold border.' },
+      { code: 'BL-120', name: 'Copperline Bar', category: 'Dual-Tone', finish: 'Matte Grey & Rose Gold', folder: 'handles', file: '1000194756.png', type: 'Mortise Lever Handle on Plate', desc: 'Matte grey mortise set featuring a bold rose-gold T-bar inlay.' },
+      { code: 'BL-121', name: 'Royale Arch', category: 'Dual-Tone', finish: 'Satin Silver & Polished Gold', folder: 'handles', file: '1000194755.png', type: 'Mortise Lever Handle on Plate', desc: 'Pinched-waist arched plate paired with a gleaming polished gold lever.' },
+      { code: 'BL-122', name: 'Ember Curve', category: 'Dual-Tone', finish: 'Matte Gunmetal & Rose Gold', folder: 'handles', file: '1000194754.png', type: 'Mortise Lever Handle on Plate', desc: 'Charcoal gunmetal plate with a sculpted rose-gold curved lever.' },
+
+      // Additional Architectural Hardware (folder: chacha)
+      { code: 'BL-201', name: 'Sovereign Deadbolt', category: 'Locks & Cylinders', finish: 'Brushed Satin Brass', folder: 'chacha', file: '1.jpg', type: 'Single Cylinder Deadbolt', desc: 'Heavy-duty round deadbolt cylinder in warm brushed brass for main entrance security.' },
+      { code: 'BL-202', name: 'Obsidian Escutcheon', category: 'Locks & Cylinders', finish: 'Matte Black', folder: 'chacha', file: '3.jpg', type: 'Euro Keyhole Escutcheon', desc: 'Minimalist oval euro-profile keyhole cover with concealed fixings.' },
+      { code: 'BL-203', name: 'Precision Euro Cylinder', category: 'Locks & Cylinders', finish: 'Brushed Gold & Black Cam', folder: 'chacha', file: '5.jpg', type: 'Euro Profile Lock Cylinder', desc: 'High-security pin-tumbler euro cylinder engineered for smooth key operation.' },
+      { code: 'BL-204', name: 'Stealth Door Stopper', category: 'Door Accessories', finish: 'Matte Black', folder: 'chacha', file: '7.jpg', type: 'Floor-Mounted Door Stopper', desc: 'Solid architectural floor stopper with cushioned bumper to protect walls and doors.' },
+      { code: 'BL-205', name: 'Aurelia Magnetic Stop', category: 'Door Accessories', finish: 'Brushed Brass & Black', folder: 'chacha', file: '9.jpg', type: 'Magnetic Door Stopper', desc: 'Sleek brushed brass door stop with strong magnetic catch and shock-absorbing tip.' },
+      { code: 'BL-206', name: 'Hydraulic Door Closer', category: 'Hinges & Closers', finish: 'Matte Black', folder: 'chacha', file: '11.jpg', type: 'Overhead Hydraulic Closer', desc: 'Precision-damped overhead door closer with adjustable closing and latching speed.' },
+      { code: 'BL-207', name: 'Heritage Finial Hinge', category: 'Hinges & Closers', finish: 'Brushed Antique Brass', folder: 'chacha', file: '13.jpg', type: 'Ball-Tip Butt Hinge', desc: 'Classic ball-finial butt hinge crafted for heavy wooden doors and smooth swing.' },
+      { code: 'BL-208', name: 'Monolith Butt Hinge', category: 'Hinges & Closers', finish: 'Matte Black', folder: 'chacha', file: '15.jpg', type: 'Heavy-Duty Butt Hinge', desc: 'Clean-line matte black architectural hinge built for silent, sag-free support.' },
+      { code: 'BL-209', name: 'Noir Rose Lever', category: 'Rose Handles', finish: 'Matte Black', folder: 'chacha', file: '17.jpg', type: 'Round Rose Lever Handle', desc: 'Contemporary tubular lever on a concealed round rose in refined matte black.' },
+      { code: 'BL-210', name: 'Knurled Gold Rose Lever', category: 'Rose Handles', finish: 'Brushed Satin Brass', folder: 'chacha', file: '19.jpg', type: 'Round Rose Lever Handle', desc: 'Diamond-knurled grip lever on a minimalist round rose for tactile luxury.' },
+      { code: 'BL-211', name: 'Monolith Square Pull', category: 'Pull Handles', finish: 'Matte Black', folder: 'chacha', file: '21.jpg', type: 'Main Door Pull Handle', desc: 'Architectural matte black bar pull handle with bold square mounting brackets.' },
+      { code: 'BL-212', name: 'Aurelia Round Pull', category: 'Pull Handles', finish: 'Brushed Satin Brass', folder: 'chacha', file: '23.jpg', type: 'Main Door Pull Handle', desc: 'Sleek cylindrical brushed gold pull handle with round rosette standoffs.' },
+      { code: 'BL-213', name: 'Modern SS Door Kit', category: 'Door Kits & Bolts', finish: 'Brushed Stainless Steel', folder: 'chacha', file: '24.jpg', type: 'Complete 5-Piece Door Kit', desc: 'Coordinated stainless steel aldrops, tower bolt, pull handle, and floor stopper.' },
+      { code: 'BL-214', name: 'Classic Brass Mortise', category: 'Brushed Gold', finish: 'Satin Brass', folder: 'chacha', file: '25.jpg', type: 'Mortise Lever Handle on Plate', desc: 'Slim contoured satin brass backplate with tubular lever and euro cylinder cutout.' },
+      { code: 'BL-215', name: 'Palace Polished Brass', category: 'Brushed Gold', finish: 'Mirror Polished Brass', folder: 'chacha', file: '26.jpg', type: 'Ornate Mortise Handle', desc: 'Mirror-finish polished brass handle with engraved floral motifs on plate and lever.' },
+      { code: 'BL-216', name: 'Victorian Heritage Set', category: 'Brushed Gold', finish: 'Antique Cast Brass', folder: 'chacha', file: '28.jpg', type: 'Ornate Double-Sided Mortise Set', desc: 'Richly sculpted vintage-style antique brass handle pair for grand entrance doors.' },
+      { code: 'BL-217', name: 'Satin Brass Knob & Hinge Set', category: 'Door Kits & Bolts', finish: 'Brushed Satin Brass', folder: 'chacha', file: '30.png', type: 'Cylindrical Knob Lock & Hinge Kit', desc: 'Matching brushed brass round door knobs with latch mechanisms and heavy-duty hinges.' },
+      { code: 'BL-218', name: 'Signature Engraved SS Kit', category: 'Door Kits & Bolts', finish: 'Satin & Chrome Stainless Steel', folder: 'chacha', file: '32.jpg', type: 'Complete Heavy-Duty Door Kit', desc: 'Full stainless steel door hardware set featuring aldrops, handles, tower bolts, and stoppers.' },
+      { code: 'BL-219', name: 'Heavy-Duty SS Tower Bolts', category: 'Door Kits & Bolts', finish: 'Satin Stainless Steel', folder: 'chacha', file: '36.jpg', type: 'Sliding Tower Bolt Pair', desc: 'Precision-machined stainless steel tower bolts with solid knurled sliding knobs.' },
+      { code: 'BL-220', name: 'SS Flip-Down Door Stopper', category: 'Door Accessories', finish: 'Satin Stainless Steel', folder: 'chacha', file: '38.png', type: 'Kick-Down Door Stopper', desc: 'Durable stainless steel flip-down stopper with ribbed non-slip rubber foot.' },
+      { code: 'BL-221', name: 'Signature Engraved SS Pull', category: 'Pull Handles', finish: 'Satin & Chrome Stainless Steel', folder: 'chacha', file: '40.jpg', type: 'Engraved Door Pull Handle', desc: 'Heavy-duty stainless steel pull handle with laser-etched wave and emblem detailing.' }
+    ];
+
+    const CATEGORIES = [
+      'All Models',
+      'Brushed Gold',
+      'Satin Nickel',
+      'Black & Gunmetal',
+      'Dual-Tone',
+      'Rose Handles',
+      'Pull Handles',
+      'Locks & Cylinders',
+      'Hinges & Closers',
+      'Door Kits & Bolts',
+      'Door Accessories'
+    ];
+
+    let PRODUCTS = [...STATIC_PRODUCTS];
+    let activeCategory = 'All Models';
+    let searchQuery = '';
+    let inquiryList = [];
+    let isAdmin = false;
+    const localBlobMap = {};
+
+    function getImageSrc(product) {
+      if (product.image_url) return product.image_url;
+      return localBlobMap[product.file.toLowerCase()] || `${product.folder}/${product.file}`;
+    }
+
+    document.getElementById('localPhotoInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      files.forEach((file) => {
+        localBlobMap[file.name.toLowerCase()] = URL.createObjectURL(file);
+      });
+      document.querySelectorAll('.brand-logo').forEach((img) => {
+        const fname = img.getAttribute('data-filename');
+        if (fname && localBlobMap[fname.toLowerCase()]) {
+          img.src = localBlobMap[fname.toLowerCase()];
+          img.style.display = 'block';
+          if (img.nextElementSibling) img.nextElementSibling.style.display = 'none';
+        }
+      });
+      renderProducts();
+    });
+
+    async function loadSupabaseProducts() {
+      if (!supabaseClient) return;
+      const { data, error } = await supabaseClient
+        .from('products')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (!error && Array.isArray(data)) {
+        const remoteProducts = data.map((row) => ({
+          id: row.id,
+          code: row.code,
+          name: row.name,
+          category: row.category,
+          finish: row.finish,
+          type: row.type || 'Architectural Hardware',
+          desc: row.description || 'Premium Burlin architectural hardware.',
+          image_url: row.image_url,
+          isRemote: true
+        }));
+        PRODUCTS = [...remoteProducts, ...STATIC_PRODUCTS];
+        document.getElementById('heroBrowseBtn').textContent = `Browse ${PRODUCTS.length} Models`;
+        renderFilters();
+        renderProducts();
+      }
+    }
+
+    async function checkAdminSession() {
+      if (!supabaseClient) return;
+      const { data } = await supabaseClient.auth.getSession();
+      setAdminState(Boolean(data && data.session));
+    }
+
+    function setAdminState(loggedIn) {
+      isAdmin = loggedIn;
+      const addBtn = document.getElementById('navAddProductBtn');
+      const logoutBtn = document.getElementById('navLogoutBtn');
+      const footerBtn = document.getElementById('footerAdminBtn');
+
+      if (loggedIn) {
+        addBtn.classList.remove('hidden');
+        addBtn.classList.add('flex');
+        logoutBtn.classList.remove('hidden');
+        footerBtn.textContent = 'Admin Panel (+ Add)';
+        footerBtn.onclick = openAdminUploadModal;
+      } else {
+        addBtn.classList.add('hidden');
+        addBtn.classList.remove('flex');
+        logoutBtn.classList.add('hidden');
+        footerBtn.textContent = 'Admin Login';
+        footerBtn.onclick = openAdminLoginModal;
+      }
+      renderProducts();
+    }
+
+    function openAdminLoginModal() {
+      document.getElementById('adminLoginError').classList.add('hidden');
+      const modal = document.getElementById('adminLoginModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('adminLoginModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('adminLoginError');
+      const btn = document.getElementById('adminLoginSubmit');
+
+      if (!supabaseClient) {
+        errEl.textContent = 'Supabase key not configured yet in index.html.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      errEl.classList.add('hidden');
+
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+      btn.disabled = false;
+      btn.textContent = 'Sign In';
+
+      if (error) {
+        errEl.textContent = error.message || 'Invalid email or password.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      closeAdminLoginModal();
+      document.getElementById('adminLoginForm').reset();
+      setAdminState(true);
+    }
+
+    async function adminLogout() {
+      if (supabaseClient) await supabaseClient.auth.signOut();
+      setAdminState(false);
+    }
+
+    function openAdminUploadModal() {
+      document.getElementById('adminUploadStatus').classList.add('hidden');
+      const modal = document.getElementById('adminUploadModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminUploadModal() {
+      const modal = document.getElementById('adminUploadModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleAddProduct(e) {
+      e.preventDefault();
+      const statusEl = document.getElementById('adminUploadStatus');
+      const btn = document.getElementById('adminUploadSubmit');
+
+      const fileInput = document.getElementById('newProdPhoto');
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Uploading photo...';
+      statusEl.classList.add('hidden');
+
+      try {
+        const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const filePath = `${Date.now()}_${cleanName}`;
+
+        const { error: uploadErr } = await supabaseClient.storage
+          .from('product-images')
+          .upload(filePath, file);
+
+        if (uploadErr) throw uploadErr;
+
+        const { data: pubData } = supabaseClient.storage
+          .from('product-images')
+          .getPublicUrl(filePath);
+
+        const imageUrl = pubData.publicUrl;
+
+        btn.textContent = 'Saving product...';
+        const { error: insertErr } = await supabaseClient.from('products').insert([
+          {
+            code: document.getElementById('newProdCode').value.trim(),
+            name: document.getElementById('newProdName').value.trim(),
+            category: document.getElementById('newProdCategory').value,
+            finish: document.getElementById('newProdFinish').value.trim(),
+            type: document.getElementById('newProdType').value.trim() || 'Architectural Hardware',
+            description: document.getElementById('newProdDesc').value.trim() || 'Premium Burlin architectural hardware.',
+            image_url: imageUrl
+          }
+        ]);
+
+        if (insertErr) throw insertErr;
+
+        document.getElementById('adminUploadForm').reset();
+        await loadSupabaseProducts();
+        closeAdminUploadModal();
+      } catch (err) {
+        statusEl.textContent = err.message || 'Upload failed. Please try again.';
+        statusEl.className = 'text-xs text-crimson';
+        statusEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Upload & Publish Product';
+      }
+    }
+
+    async function deleteRemoteProduct(id, code) {
+      if (!confirm(`Delete ${code} from the live catalogue?`)) return;
+      const { error } = await supabaseClient.from('products').delete().eq('id', id);
+      if (error) {
+        alert('Could not delete product: ' + error.message);
+        return;
+      }
+      await loadSupabaseProducts();
+    }
+
+    function renderFilters() {
+      const container = document.getElementById('filterContainer');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const count = cat === 'All Models' ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === cat).length;
+        const active = cat === activeCategory;
+        return `
+          <button
+            onclick="setCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition border ${
+              active
+                ? 'bg-gold text-obsidian border-gold'
+                : 'bg-slateCard text-gray-300 gold-border hover:border-gold hover:text-white'
+            }"
+          >
+            ${cat} <span class="opacity-70 ml-1">(${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = 'All Models';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderFilters();
+      renderProducts();
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+
+      const filtered = PRODUCTS.filter((p) => {
+        const matchesCat = activeCategory === 'All Models' || p.category === activeCategory;
+        const matchesSearch =
+          !searchQuery ||
+          p.code.toLowerCase().includes(searchQuery) ||
+          p.name.toLowerCase().includes(searchQuery) ||
+          p.finish.toLowerCase().includes(searchQuery) ||
+          p.category.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((p) => {
+        const inList = inquiryList.some((item) => item.code === p.code);
+        const imgSrc = getImageSrc(p);
+        const imgClass = p.folder === 'handles'
+          ? 'w-full h-full object-cover scale-[1.25] group-hover:scale-[1.32] transition duration-500'
+          : 'w-full h-full object-contain p-5 group-hover:scale-105 transition duration-500';
+        const deleteBtnHtml = isAdmin && p.isRemote
+          ? `<button onclick="event.stopPropagation(); deleteRemoteProduct('${p.id}', '${p.code}')" class="absolute top-3 right-3 px-2 py-1 rounded bg-crimson/90 hover:bg-crimson text-white text-[10px] font-bold tracking-wide">Delete</button>`
+          : '';
+        return `
+          <div class="group rounded-2xl bg-slateCard border gold-border gold-glow overflow-hidden flex flex-col transition duration-300">
+            <div onclick="openProductModal('${p.code}')" class="cursor-pointer relative bg-black aspect-[4/5] flex items-center justify-center overflow-hidden">
+              <img
+                src="${imgSrc}"
+                alt="${p.code} ${p.name}"
+                class="${imgClass}"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden flex-col items-center justify-center text-center p-4">
+                <span class="font-display text-2xl font-bold text-gold">${p.code}</span>
+                <span class="text-[11px] text-gray-500 mt-1">${p.file ? `${p.folder}/${p.file}` : 'Image unavailable'}</span>
+              </div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian/85 border gold-border text-[11px] font-bold tracking-wider text-gold">
+                ${p.code}
+              </span>
+              ${deleteBtnHtml}
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-gray-400">${p.finish}</p>
+                <h3 onclick="openProductModal('${p.code}')" class="cursor-pointer font-display text-lg font-semibold text-white group-hover:text-gold transition mt-0.5">
+                  ${p.name}
+                </h3>
+              </div>
+              <div class="flex gap-2 mt-4 pt-4 border-t gold-border">
+                <button
+                  onclick="toggleInquiry('${p.code}')"
+                  class="flex-1 py-2 rounded-lg text-xs font-semibold transition border ${
+                    inList
+                      ? 'bg-gold/15 border-gold text-goldSoft'
+                      : 'bg-slateDark gold-border text-gray-300 hover:border-gold hover:text-white'
+                  }"
+                >
+                  ${inList ? '✓ Added' : '+ Inquiry List'}
+                </button>
+                <a
+                  href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Garg Associates, I would like to inquire about Burlin ${p.code} (${p.name} - ${p.finish}).`)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3.5 py-2 rounded-lg bg-crimson hover:bg-crimsonHover text-white text-xs font-semibold transition"
+                >
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openProductModal(code) {
+      const p = PRODUCTS.find((item) => item.code === code);
+      if (!p) return;
+
+      document.getElementById('modalCode').textContent = p.code;
+      document.getElementById('modalName').textContent = p.name;
+      document.getElementById('modalCategory').textContent = p.category;
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalType').textContent = p.type;
+      document.getElementById('modalFinish').textContent = p.finish;
+
+      const img = document.getElementById('modalImage');
+      const fallback = document.getElementById('modalFallback');
+      document.getElementById('modalFallbackCode').textContent = p.code;
+      img.style.display = 'block';
+      fallback.classList.add('hidden');
+      img.className = p.folder === 'handles'
+        ? 'max-h-80 w-full object-cover scale-[1.2] rounded'
+        : 'max-h-72 w-full object-contain p-3 rounded';
+      img.src = getImageSrc(p);
+      img.onerror = () => {
+        img.style.display = 'none';
+        fallback.classList.remove('hidden');
+      };
+
+      const addBtn = document.getElementById('modalAddBtn');
+      const inList = inquiryList.some((item) => item.code === p.code);
+      addBtn.textContent = inList ? '✓ Added to Inquiry List' : '+ Add to Inquiry List';
+      addBtn.onclick = () => {
+        toggleInquiry(p.code);
+        openProductModal(p.code);
+      };
+
+      document.getElementById('modalWhatsappBtn').href =
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Garg Associates, I would like to inquire about Burlin ${p.code} (${p.name} - ${p.finish}).`)}`;
+
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleInquiry(code) {
+      const existing = inquiryList.find((item) => item.code === code);
+      if (existing) {
+        inquiryList = inquiryList.filter((item) => item.code !== code);
+      } else {
+        const p = PRODUCTS.find((item) => item.code === code);
+        if (p) inquiryList.push({ ...p, qty: 1 });
+      }
+      updateInquiryUI();
+    }
+
+    function updateQty(code, delta) {
+      const item = inquiryList.find((i) => i.code === code);
+      if (!item) return;
+      item.qty = Math.max(1, item.qty + delta);
+      updateInquiryUI();
+    }
+
+    function removeInquiry(code) {
+      inquiryList = inquiryList.filter((i) => i.code !== code);
+      updateInquiryUI();
+    }
+
+    function updateInquiryUI() {
+      document.getElementById('navInquiryCount').textContent = inquiryList.length;
+      renderProducts();
+
+      const container = document.getElementById('inquiryItems');
+      if (!inquiryList.length) {
+        container.innerHTML = `<p class="text-sm text-gray-500 text-center py-12">Your inquiry list is empty. Add products from the catalogue to request a combined quote.</p>`;
+        return;
+      }
+
+      container.innerHTML = inquiryList.map((item) => `
+        <div class="p-3.5 rounded-xl bg-slateCard border gold-border flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-gold">${item.code}</p>
+            <p class="text-sm font-medium text-white">${item.name}</p>
+            <p class="text-[11px] text-gray-400">${item.finish}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="updateQty('${item.code}', -1)" class="w-7 h-7 rounded bg-slateDark border gold-border text-white text-sm">-</button>
+            <span class="text-sm font-semibold w-6 text-center">${item.qty}</span>
+            <button onclick="updateQty('${item.code}', 1)" class="w-7 h-7 rounded bg-slateDark border gold-border text-white text-sm">+</button>
+            <button onclick="removeInquiry('${item.code}')" class="ml-1 text-gray-500 hover:text-crimson text-lg">&times;</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openInquiryDrawer() {
+      updateInquiryUI();
+      const drawer = document.getElementById('inquiryDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeInquiryDrawer() {
+      const drawer = document.getElementById('inquiryDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function sendInquiryWhatsApp() {
+      const name = document.getElementById('buyerName').value.trim();
+      const city = document.getElementById('buyerCity').value.trim();
+
+      let msg = 'Hello Garg Associates, I would like a quote for the following Burlin hardware items:\n\n';
+      if (inquiryList.length) {
+        inquiryList.forEach((item, idx) => {
+          msg += `${idx + 1}. ${item.code} - ${item.name} (${item.finish}) | Qty: ${item.qty}\n`;
+        });
+      } else {
+        msg = 'Hello Garg Associates, I would like to inquire about Burlin architectural hardware.\n';
+      }
+      if (name) msg += `\nName: ${name}`;
+      if (city) msg += `\nLocation: ${city}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    renderFilters();
+    renderProducts();
+    updateInquiryUI();
+    checkAdminSession();
+    loadSupabaseProducts();
+  </script>
+</body>
+</html>
